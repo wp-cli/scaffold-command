@@ -361,6 +361,9 @@ class Scaffold_Command extends WP_CLI_Command {
 	 *     Success: Created theme 'Sample Theme'.
 	 *
 	 * @alias _s
+	 *
+	 * @param array{0: string} $args Positional arguments.
+	 * @param array{activate?: bool, 'enable-network'?: bool, theme_name?: string, author?: string, author_uri?: string, sassify?: bool, woocommerce?: bool, force?: bool} $assoc_args Associative arguments.
 	 */
 	public function underscores( $args, $assoc_args ) {
 
