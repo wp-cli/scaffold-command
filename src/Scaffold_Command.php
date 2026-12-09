@@ -378,7 +378,11 @@ class Scaffold_Command extends WP_CLI_Command {
 			'author'     => 'Me',
 			'author_uri' => '',
 		];
-		$data     = wp_parse_args( $assoc_args, $defaults );
+
+		/**
+		 * @var array{theme_name: string, author: string, author_uri: string} $data
+		 */
+		$data = wp_parse_args( $assoc_args, $defaults );
 
 		$_s_theme_path = "$theme_path/$data[theme_name]";
 
