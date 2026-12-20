@@ -389,9 +389,11 @@ Feature: WordPress code scaffolding
 
   Scenario: Scaffold starter code for a theme
     Given a WP install
+    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
+    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
+    And save STDOUT as {UNIQUE_ID}
 
-    # Allow for warnings to be generated due to https://github.com/wp-cli/scaffold-command/issues/181
-    When I try `wp scaffold _s starter-theme`
+    When I run `wp scaffold _s starter-theme --author=wp-cli-{UNIQUE_ID}`
     Then STDOUT should contain:
       """
       Success: Created theme 'Starter-theme'.
@@ -401,9 +403,11 @@ Feature: WordPress code scaffolding
 
   Scenario: Scaffold starter code for a theme with sass
     Given a WP install
+    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
+    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
+    And save STDOUT as {UNIQUE_ID}
 
-    # Allow for warnings to be generated due to https://github.com/wp-cli/scaffold-command/issues/181
-    When I try `wp scaffold _s starter-theme --sassify`
+    When I run `wp scaffold _s starter-theme --sassify --author=wp-cli-{UNIQUE_ID}`
     Then STDOUT should contain:
       """
       Success: Created theme 'Starter-theme'.
@@ -412,9 +416,11 @@ Feature: WordPress code scaffolding
 
   Scenario: Scaffold starter code for a WooCommerce theme
     Given a WP install
+    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
+    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
+    And save STDOUT as {UNIQUE_ID}
 
-    # Allow for warnings to be generated due to https://github.com/wp-cli/scaffold-command/issues/181
-    When I try `wp scaffold _s starter-theme --woocommerce`
+    When I run `wp scaffold _s starter-theme --woocommerce --author=wp-cli-{UNIQUE_ID}`
     Then STDOUT should contain:
       """
       Success: Created theme 'Starter-theme'.
@@ -425,8 +431,10 @@ Feature: WordPress code scaffolding
   @require-mysql
   Scenario: Scaffold starter code for a theme and activate it
     Given a WP install
-    # Allow for warnings to be generated due to https://github.com/wp-cli/scaffold-command/issues/181
-    When I try `wp scaffold _s starter-theme --activate`
+    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
+    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
+    And save STDOUT as {UNIQUE_ID}
+    When I run `wp scaffold _s starter-theme --activate --author=wp-cli-{UNIQUE_ID}`
     Then STDOUT should contain:
       """
       Success: Switched to 'Starter-theme' theme.
@@ -531,8 +539,10 @@ Feature: WordPress code scaffolding
 
   Scenario: Scaffold starter code for a theme and network enable it
     Given a WP multisite install
-    # Allow for warnings to be generated due to https://github.com/wp-cli/scaffold-command/issues/181
-    When I try `wp scaffold _s starter-theme --enable-network`
+    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
+    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
+    And save STDOUT as {UNIQUE_ID}
+    When I run `wp scaffold _s starter-theme --enable-network --author=wp-cli-{UNIQUE_ID}`
     Then STDOUT should contain:
       """
       Success: Network enabled the 'Starter-theme' theme.
@@ -542,12 +552,33 @@ Feature: WordPress code scaffolding
   Scenario: Scaffold starter code for a theme, but can't unzip theme files
     Given a WP install
     And a misconfigured WP_CONTENT_DIR constant directory
-    When I try `wp scaffold _s starter-theme`
+    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
+    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
+    And save STDOUT as {UNIQUE_ID}
+    When I try `wp scaffold _s starter-theme --author=wp-cli-{UNIQUE_ID}`
     Then STDERR should contain:
       """
       Error: Could not decompress your theme files
       """
     And the return code should be 1
+
+  Scenario: Scaffold starter code for a theme, but receives an empty response
+    Given a WP install
+    And that HTTP requests to https://underscores.me will respond with:
+      """
+      HTTP/1.1 200 OK
+      Content-Type: application/zip
+
+
+      """
+    When I try `wp scaffold _s starter-theme`
+    Then STDERR should be:
+      """
+      Error: Couldn't create theme (received empty response).
+      """
+    And STDOUT should be empty
+    And the return code should be 1
+    And the {THEME_DIR}/starter-theme directory should not exist
 
   Scenario: Overwrite existing files
     Given a WP install

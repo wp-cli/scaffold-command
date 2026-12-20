@@ -434,6 +434,16 @@ class Scaffold_Command extends WP_CLI_Command {
 			WP_CLI::error( "Couldn't create theme (received {$response_code} response)." );
 		}
 
+		// underscores.me can return an empty 200 response on concurrent identical requests,
+		// and ZipArchive::open() treats a 0-byte file as a valid empty archive.
+		clearstatcache( true, $tmpfname );
+		if ( ! is_file( $tmpfname ) || ! filesize( $tmpfname ) ) {
+			if ( is_file( $tmpfname ) ) {
+				unlink( $tmpfname );
+			}
+			WP_CLI::error( "Couldn't create theme (received empty response)." );
+		}
+
 		$this->maybe_create_themes_dir();
 
 		$this->init_wp_filesystem();
