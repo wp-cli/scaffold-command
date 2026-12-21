@@ -473,6 +473,30 @@ Feature: Scaffold install-wp-tests.sh tests
     When I run `WP_TESTS_DIR={RUN_DIR}/wordpress-tests-lib WP_TESTS_PHPUNIT_POLYFILLS_PATH={RUN_DIR}/wordpress-tests-lib/vendor/yoast/phpunit-polyfills php phpunit -c {PLUGIN_DIR}/hello-world/phpunit.xml.dist`
     Then the return code should be 0
 
+  @skip-windows
+  Scenario: Install an explicit x.y.0 version of WordPress
+    Given a WP install
+    And I run `wp scaffold plugin hello-world`
+
+    When I try `WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true WP_TESTS_DIR={RUN_DIR}/wordpress-tests-lib WP_CORE_DIR={RUN_DIR}/wordpress /usr/bin/env bash {PLUGIN_DIR}/hello-world/bin/install-wp-tests.sh wp_cli_test_scaffold root "" localhost 7.1.0 true`
+    Then the return code should be 0
+    And the {RUN_DIR}/wordpress-tests-lib directory should contain:
+      """
+      data
+      """
+    And the {RUN_DIR}/wordpress-tests-lib directory should contain:
+      """
+      includes
+      """
+    And the {RUN_DIR}/wordpress-tests-lib directory should contain:
+      """
+      wp-tests-config.php
+      """
+    And the {RUN_DIR}/wordpress/wp-includes/version.php file should contain:
+      """
+      $wp_version = '7.1';
+      """
+
   @require-mysql
   Scenario: Install WordPress 3.7 and phpunit will not run
     Given a WP install
