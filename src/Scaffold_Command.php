@@ -393,7 +393,7 @@ class Scaffold_Command extends WP_CLI_Command {
 		$should_write_file = $this->prompt_if_files_will_be_overwritten( $_s_theme_path, $force );
 		if ( ! $should_write_file ) {
 			WP_CLI::log( 'No files created' );
-			die;
+			WP_CLI::halt( 0 );
 		}
 
 		$theme_description = "Custom theme: {$data['theme_name']}, developed by {$data['author']}";
