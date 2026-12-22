@@ -1037,7 +1037,7 @@ class Scaffold_Command extends WP_CLI_Command {
 
 			if ( ! $wp_filesystem->put_contents( $filename, $contents ) ) {
 				WP_CLI::error( "Error creating file: {$filename}" );
-			} elseif ( $should_write_file ) {
+			} else {
 				$wrote_files[] = $filename;
 			}
 		}
