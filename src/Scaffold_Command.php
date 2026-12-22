@@ -143,7 +143,7 @@ class Scaffold_Command extends WP_CLI_Command {
 	}
 
 	private function scaffold( $slug, $assoc_args, $defaults, $subdir, $templates ) {
-		$wp_filesystem = $this->init_wp_filesystem();
+		$this->init_wp_filesystem();
 
 		$control_defaults = [
 			'label'  => preg_replace( '/_|-/', ' ', strtolower( $slug ) ),
@@ -170,8 +170,7 @@ class Scaffold_Command extends WP_CLI_Command {
 		$vars['label_plural']         = $this->pluralize( $vars['label'] );
 		$vars['label_plural_ucfirst'] = ucfirst( $vars['label_plural'] );
 
-		$machine_name        = $this->generate_machine_name( $slug );
-		$machine_name_plural = $this->pluralize( $slug );
+		$machine_name = $this->generate_machine_name( $slug );
 
 		list( $raw_template, $extended_template ) = $templates;
 
@@ -1037,7 +1036,7 @@ class Scaffold_Command extends WP_CLI_Command {
 
 			if ( ! $wp_filesystem->put_contents( $filename, $contents ) ) {
 				WP_CLI::error( "Error creating file: {$filename}" );
-			} elseif ( $should_write_file ) {
+			} else {
 				$wrote_files[] = $filename;
 			}
 		}
@@ -1054,10 +1053,10 @@ class Scaffold_Command extends WP_CLI_Command {
 		WP_CLI::log( $filename );
 		if ( ! $force ) {
 			do {
-				$answer      = cli\prompt(
+				$answer = cli\prompt(
 					'Skip this file, or replace it with scaffolding?',
-					$default = false,
-					$marker  = '[s/r]: '
+					false,
+					'[s/r]: '
 				);
 			} while ( ! in_array( $answer, [ 's', 'r' ], true ) );
 			$should_write_file = 'r' === $answer;
