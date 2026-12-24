@@ -8,7 +8,7 @@ Feature: Scaffold theme unit tests
       """
     And I run `wp scaffold child-theme t12child --parent_theme=twentytwelve`
 
-  @require-php-7.4 @require-mysql
+  @require-php-7.4 @require-mysql @require-bin-phpunit
   Scenario: Scaffold theme tests
     When I run `wp scaffold theme-tests t12child`
     Then STDOUT should not be empty

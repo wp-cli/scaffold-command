@@ -28,16 +28,7 @@ Feature: Scaffold install-wp-tests.sh tests
     And a get-phpunit-phar-url.php file:
       """
       <?php
-      $version = 4;
-      if ( PHP_VERSION_ID >= 50600 ) {
-          $version = 5;
-      }
-      if ( PHP_VERSION_ID >= 70000 ) {
-          $version = 6;
-      }
-      if ( PHP_VERSION_ID >= 70100 ) {
-          $version = 7;
-      }
+      $version = 7;
       if ( PHP_VERSION_ID >= 80000 ) {
           $version = 9;
       }
@@ -144,16 +135,7 @@ Feature: Scaffold install-wp-tests.sh tests
     And a get-phpunit-phar-url.php file:
       """
       <?php
-      $version = 4;
-      if ( PHP_VERSION_ID >= 50600 ) {
-          $version = 5;
-      }
-      if ( PHP_VERSION_ID >= 70000 ) {
-          $version = 6;
-      }
-      if ( PHP_VERSION_ID >= 70100 ) {
-          $version = 7;
-      }
+      $version = 7;
       if ( PHP_VERSION_ID >= 80000 ) {
           $version = 9;
       }
@@ -272,16 +254,7 @@ Feature: Scaffold install-wp-tests.sh tests
     And a get-phpunit-phar-url.php file:
       """
       <?php
-      $version = 4;
-      if ( PHP_VERSION_ID >= 50600 ) {
-          $version = 5;
-      }
-      if ( PHP_VERSION_ID >= 70000 ) {
-          $version = 6;
-      }
-      if ( PHP_VERSION_ID >= 70100 ) {
-          $version = 7;
-      }
+      $version = 7;
       if ( PHP_VERSION_ID >= 80000 ) {
           $version = 9;
       }
@@ -380,16 +353,7 @@ Feature: Scaffold install-wp-tests.sh tests
     And a get-phpunit-phar-url.php file:
       """
       <?php
-      $version = 4;
-      if ( PHP_VERSION_ID >= 50600 ) {
-          $version = 5;
-      }
-      if ( PHP_VERSION_ID >= 70000 ) {
-          $version = 6;
-      }
-      if ( PHP_VERSION_ID >= 70100 ) {
-          $version = 7;
-      }
+      $version = 7;
       if ( PHP_VERSION_ID >= 80000 ) {
           $version = 9;
       }
