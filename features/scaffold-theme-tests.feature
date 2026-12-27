@@ -8,7 +8,8 @@ Feature: Scaffold theme unit tests
       """
     And I run `wp scaffold child-theme t12child --parent_theme=twentytwelve`
 
-  @require-php-7.4 @require-mysql @require-bin-phpunit
+  # TODO: Fix this on Windows. Fails because is_executable() fails for .sh files and install-wp-tests.sh requires bash.
+  @require-php-7.4 @require-mysql @require-bin-phpunit @skip-windows
   Scenario: Scaffold theme tests
     When I run `wp scaffold theme-tests t12child`
     Then STDOUT should not be empty

@@ -1,8 +1,8 @@
 # Note: You need to execute the mysql command `GRANT ALL PRIVILEGES ON wp_cli_test_scaffold.* TO "wp_cli_test"@"localhost" IDENTIFIED BY "{DB_PASSWORD}";` for these tests to work locally.
+# TODO: Fix this on Windows. Fails because /usr/bin/env bash is not available.
+@skip-windows
 Feature: Scaffold install-wp-tests.sh tests
 
-  # TODO: Fix this on Windows. Fails because /usr/bin/env bash is not available.
-  @skip-windows
   Scenario: Help should be displayed
     Given a WP install
     And I run `wp scaffold plugin hello-world`
@@ -437,7 +437,6 @@ Feature: Scaffold install-wp-tests.sh tests
     When I run `WP_TESTS_DIR={RUN_DIR}/wordpress-tests-lib WP_TESTS_PHPUNIT_POLYFILLS_PATH={RUN_DIR}/wordpress-tests-lib/vendor/yoast/phpunit-polyfills php phpunit -c {PLUGIN_DIR}/hello-world/phpunit.xml.dist`
     Then the return code should be 0
 
-  @skip-windows
   Scenario: Install an explicit x.y.0 version of WordPress
     Given a WP install
     And I run `wp scaffold plugin hello-world`

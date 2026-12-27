@@ -548,14 +548,16 @@ Feature: WordPress code scaffolding
       Success: Network enabled the 'Starter-theme' theme.
       """
 
-  @require-mysql
   Scenario: Scaffold starter code for a theme, but can't unzip theme files
     Given a WP install
-    And a misconfigured WP_CONTENT_DIR constant directory
-    # Use a unique author to avoid colliding on underscores.me's shared temp zip (keyed by theme parameters).
-    And I run `php -r "echo bin2hex( random_bytes( 8 ) );"`
-    And save STDOUT as {UNIQUE_ID}
-    When I try `wp scaffold _s starter-theme --author=wp-cli-{UNIQUE_ID}`
+    And that HTTP requests to https://underscores.me will respond with:
+      """
+      HTTP/1.1 200 OK
+      Content-Type: application/zip
+
+      not a valid zip archive
+      """
+    When I try `wp scaffold _s starter-theme`
     Then STDERR should contain:
       """
       Error: Could not decompress your theme files
