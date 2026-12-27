@@ -30,15 +30,19 @@ WP_CORE_FILE="$WP_CORE_DIR"/wp-settings.php
 
 download() {
     if command -v curl > /dev/null 2>&1; then
-        curl -L -s "$1" > "$2";
-        return $?
+        # Fail on HTTP errors instead of saving the error page, and retry transient ones.
+        curl -fsSL --retry 5 -o "$2" "$1" && return 0
     elif command -v wget > /dev/null 2>&1; then
-        wget -nv -O "$2" "$1"
-        return $?
+        wget -nv -O "$2" "$1" && return 0
     else
         echo -e "${RED}Error: Neither curl nor wget is installed.${RESET}"
         exit 1
     fi
+
+    # Do not leave an empty or partial file behind, as the next run would consider it installed.
+    rm -f "$2"
+    echo -e "${RED}Error: Failed to download $1${RESET}" >&2
+    return 1
 }
 
 check_for_updates() {

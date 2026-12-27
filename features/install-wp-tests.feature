@@ -460,6 +460,34 @@ Feature: Scaffold install-wp-tests.sh tests
       $wp_version = '7.1';
       """
 
+  Scenario: A failed download does not leave a broken file behind
+    Given a WP install
+    And I run `wp scaffold plugin hello-world`
+    # Pretend that WordPress and the test suite are installed already, so that only the config file is downloaded.
+    And a wordpress/wp-settings.php file:
+      """
+      <?php
+      """
+    And a wordpress-tests-lib/includes/functions.php file:
+      """
+      <?php
+      """
+    # Request a file that does not exist, for a real HTTP error.
+    And a bin/curl file:
+      """
+      #!/usr/bin/env bash
+      exec /usr/bin/curl "${@/wp-tests-config-sample.php/does-not-exist.php}"
+      """
+    And I run `chmod +x bin/curl`
+
+    When I try `PATH={RUN_DIR}/bin:$PATH WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true WP_TESTS_DIR={RUN_DIR}/wordpress-tests-lib WP_CORE_DIR={RUN_DIR}/wordpress /usr/bin/env bash {PLUGIN_DIR}/hello-world/bin/install-wp-tests.sh wp_cli_test_scaffold root "" localhost trunk true`
+    Then the return code should be 1
+    And STDERR should contain:
+      """
+      Error: Failed to download https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/wp-tests-config-sample.php
+      """
+    And the {RUN_DIR}/wordpress-tests-lib/wp-tests-config.php file should not exist
+
   @require-mysql
   Scenario: Install WordPress 3.7 and phpunit will not run
     Given a WP install
