@@ -62,16 +62,16 @@ function {{prefix}}_bulk_updated_messages( $bulk_messages, $bulk_counts ) {
 	global $post;
 
 	$bulk_messages['{{slug}}'] = array(
-		/* translators: %s: Number of {{label_plural}}. */
+		/* translators: %s: Number of {{label_plural_comment}}. */
 		'updated'   => _n( '%s {{label}} updated.', '%s {{label_plural}} updated.', $bulk_counts['updated'], '{{textdomain}}' ),
 		'locked'    => ( 1 === $bulk_counts['locked'] ) ? __( '1 {{label}} not updated, somebody is editing it.', '{{textdomain}}' ) :
-						/* translators: %s: Number of {{label_plural}}. */
+						/* translators: %s: Number of {{label_plural_comment}}. */
 						_n( '%s {{label}} not updated, somebody is editing it.', '%s {{label_plural}} not updated, somebody is editing them.', $bulk_counts['locked'], '{{textdomain}}' ),
-		/* translators: %s: Number of {{label_plural}}. */
+		/* translators: %s: Number of {{label_plural_comment}}. */
 		'deleted'   => _n( '%s {{label}} permanently deleted.', '%s {{label_plural}} permanently deleted.', $bulk_counts['deleted'], '{{textdomain}}' ),
-		/* translators: %s: Number of {{label_plural}}. */
+		/* translators: %s: Number of {{label_plural_comment}}. */
 		'trashed'   => _n( '%s {{label}} moved to the Trash.', '%s {{label_plural}} moved to the Trash.', $bulk_counts['trashed'], '{{textdomain}}' ),
-		/* translators: %s: Number of {{label_plural}}. */
+		/* translators: %s: Number of {{label_plural_comment}}. */
 		'untrashed' => _n( '%s {{label}} restored from the Trash.', '%s {{label_plural}} restored from the Trash.', $bulk_counts['untrashed'], '{{textdomain}}' ),
 	);
 

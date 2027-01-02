@@ -164,11 +164,18 @@ class Scaffold_Command extends WP_CLI_Command {
 
 		$vars['textdomain'] = $this->get_textdomain( $vars['textdomain'], $control_args );
 
-		$vars['label'] = $control_args['label'];
+		// The label is rendered inside single-quoted strings in the templates, so a quote or a
+		// backslash in it has to be escaped or the generated file does not parse.
+		$label = str_replace( [ '\\', "'" ], [ '\\\\', "\\'" ], $control_args['label'] );
 
-		$vars['label_ucfirst']        = ucfirst( $vars['label'] );
-		$vars['label_plural']         = $this->pluralize( $vars['label'] );
+		$vars['label']                = $label;
+		$vars['label_ucfirst']        = ucfirst( $label );
+		$vars['label_plural']         = $this->pluralize( $label );
 		$vars['label_plural_ucfirst'] = ucfirst( $vars['label_plural'] );
+
+		// The same label is used in translator comments, where the escapes are not wanted.
+		$vars['label_comment']        = $control_args['label'];
+		$vars['label_plural_comment'] = $this->pluralize( $control_args['label'] );
 
 		$machine_name = $this->generate_machine_name( $slug );
 
